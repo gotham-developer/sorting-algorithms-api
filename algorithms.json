@@ -1,0 +1,135 @@
+{
+  "bubblesort": {
+    "id": "bubblesort",
+    "name": "Bubble Sort",
+    "description": [
+      "Bubble Sort repeatedly compares adjacent elements and swaps them if they are in the wrong order.",
+      "It is simple but inefficient for large datasets."
+    ],
+    "time_complexity": {
+      "best": "O(n)",
+      "average": "O(n^2)",
+      "worst": "O(n^2)"
+    },
+    "space_complexity": "O(1)",
+    "in_place": true,
+    "stable": true,
+    "code": {
+      "c": "void bubbleSort(int arr[], int n){ for(int i=0;i<n-1;i++){ for(int j=0;j<n-i-1;j++){ if(arr[j]>arr[j+1]){ int t=arr[j]; arr[j]=arr[j+1]; arr[j+1]=t; } } } }",
+      "cpp": "void bubbleSort(vector<int>& arr){ int n=arr.size(); for(int i=0;i<n-1;i++){ for(int j=0;j<n-i-1;j++){ if(arr[j]>arr[j+1]) swap(arr[j],arr[j+1]); } } }",
+      "java": "void bubbleSort(int[] arr){ for(int i=0;i<arr.length-1;i++){ for(int j=0;j<arr.length-i-1;j++){ if(arr[j]>arr[j+1]){ int t=arr[j]; arr[j]=arr[j+1]; arr[j+1]=t; } } } }",
+      "python": "def bubble_sort(a): n=len(a) \n for i in range(n-1): \n  for j in range(n-i-1): \n   if a[j]>a[j+1]: a[j],a[j+1] = a[j+1],a[j]",
+      "javascript": "function bubbleSort(a){ for(let i=0;i<a.length-1;i++){ for(let j=0;j<a.length-i-1;j++){ if(a[j]>a[j+1]) [a[j],a[j+1]]=[a[j+1],a[j]]; } } return a; }"
+    }
+  },
+  "selectionsort": {
+    "id": "selectionsort",
+    "name": "Selection Sort",
+    "description": [
+      "Selection Sort repeatedly selects the smallest element from the unsorted portion and moves it to the sorted portion."
+    ],
+    "time_complexity": {
+      "best": "O(n^2)",
+      "average": "O(n^2)",
+      "worst": "O(n^2)"
+    },
+    "space_complexity": "O(1)",
+    "in_place": true,
+    "stable": false,
+    "code": {
+      "c": "void selectionSort(int arr[], int n){ for(int i=0;i<n-1;i++){ int min=i; for(int j=i+1;j<n;j++) if(arr[j]<arr[min]) min=j; int t=arr[i]; arr[i]=arr[min]; arr[min]=t; } }",
+      "cpp": "void selectionSort(vector<int>& a){ int n=a.size(); for(int i=0;i<n-1;i++){ int min=i; for(int j=i+1;j<n;j++) if(a[j]<a[min]) min=j; swap(a[i],a[min]); } }",
+      "java": "void selectionSort(int[] arr){ for(int i=0;i<arr.length-1;i++){ int min=i; for(int j=i+1;j<arr.length;j++) if(arr[j]<arr[min]) min=j; int t=arr[i]; arr[i]=arr[min]; arr[min]=t; } }",
+      "python": "def selection_sort(a): n=len(a)\n for i in range(n-1): min=i; \n  for j in range(i+1,n): \n   if a[j]<a[min]: min=j\n  a[i],a[min] = a[min],a[i]",
+      "javascript": "function selectionSort(a){ for(let i=0;i<a.length-1;i++){ let min=i; for(let j=i+1;j<a.length;j++) if(a[j]<a[min]) min=j; [a[i],a[min]]=[a[min],a[i]]; } return a; }"
+    }
+  },
+  "insertionsort": {
+    "id": "insertionsort",
+    "name": "Insertion Sort",
+    "description": [
+      "Insertion Sort builds the final sorted array by placing each new element into its proper position among previously sorted elements."
+    ],
+    "time_complexity": {
+      "best": "O(n)",
+      "average": "O(n^2)",
+      "worst": "O(n^2)"
+    },
+    "space_complexity": "O(1)",
+    "in_place": true,
+    "stable": true,
+    "code": {
+      "c": "void insertionSort(int arr[], int n){ for(int i=1;i<n;i++){ int key=arr[i], j=i-1; while(j>=0 && arr[j]>key){ arr[j+1]=arr[j]; j--; } arr[j+1]=key; } }",
+      "cpp": "void insertionSort(vector<int>& a){ for(int i=1;i<a.size();i++){ int key=a[i], j=i-1; while(j>=0 && a[j]>key){ a[j+1]=a[j]; j--; } a[j+1]=key; } }",
+      "java": "void insertionSort(int[] arr){ for(int i=1;i<arr.length;i++){ int key=arr[i], j=i-1; while(j>=0 && arr[j]>key){ arr[j+1]=arr[j]; j--; } arr[j+1]=key; } }",
+      "python": "def insertion_sort(a): \n for i in range(1,len(a)): key=a[i]; j=i-1\n  while j>=0 and a[j]>key: a[j+1]=a[j]; j-=1\n  a[j+1]=key",
+      "javascript": "function insertionSort(a){ for(let i=1;i<a.length;i++){ let key=a[i], j=i-1; while(j>=0 && a[j]>key){ a[j+1]=a[j]; j--; } a[j+1]=key; } return a; }"
+    }
+  },
+  "mergesort": {
+    "id": "mergesort",
+    "name": "Merge Sort",
+    "description": [
+      "Merge Sort is a divide-and-conquer algorithm that recursively splits the input into halves, sorts them, and merges the sorted halves."
+    ],
+    "time_complexity": {
+      "best": "O(n log n)",
+      "average": "O(n log n)",
+      "worst": "O(n log n)"
+    },
+    "space_complexity": "O(n)",
+    "in_place": false,
+    "stable": true,
+    "code": {
+      "c": "void merge(int arr[], int l, int m, int r){ int n1=m-l+1, n2=r-m; int L[n1], R[n2]; for(int i=0;i<n1;i++) L[i]=arr[l+i]; for(int j=0;j<n2;j++) R[j]=arr[m+1+j]; int i=0,j=0,k=l; while(i<n1 && j<n2){ arr[k++] = (L[i]<=R[j])?L[i++]:R[j++]; } while(i<n1) arr[k++]=L[i++]; while(j<n2) arr[k++]=R[j++]; }\n\nvoid mergeSort(int arr[], int l, int r){ if(l<r){ int m=(l+r)/2; mergeSort(arr,l,m); mergeSort(arr,m+1,r); merge(arr,l,m,r); } }",
+      "cpp": "void mergeSort(vector<int>& a){ function<void(int,int)> ms=[&](int l,int r){ if(l>=r) return; int m=(l+r)/2; ms(l,m); ms(m+1,r); vector<int> t; int i=l,j=m+1; while(i<=m&&j<=r){ t.push_back(a[i]<=a[j]?a[i++]:a[j++]); } while(i<=m) t.push_back(a[i++]); while(j<=r) t.push_back(a[j++]); for(int k=l;k<=r;k++) a[k]=t[k-l]; }; ms(0,a.size()-1); }",
+      "java": "void mergeSort(int[] arr,int l,int r){ if(l<r){ int m=(l+r)/2; mergeSort(arr,l,m); mergeSort(arr,m+1,r); merge(arr,l,m,r); } }\n\nvoid merge(int[] arr,int l,int m,int r){ int n1=m-l+1,n2=r-m; int[] L=new int[n1]; int[] R=new int[n2]; for(int i=0;i<n1;i++) L[i]=arr[l+i]; for(int j=0;j<n2;j++) R[j]=arr[m+1+j]; int i=0,j=0,k=l; while(i<n1&&j<n2) arr[k++]= (L[i]<=R[j]) ? L[i++] : R[j++]; while(i<n1) arr[k++]=L[i++]; while(j<n2) arr[k++]=R[j++]; }",
+      "python": "def merge_sort(a): if len(a)<=1: return a\n mid=len(a)//2; L=merge_sort(a[:mid]); R=merge_sort(a[mid:])\n res=[]; i=j=0\n while i<len(L) and j<len(R): res.append(L[i] if L[i]<=R[j] else R[j]); i+=L[i]<=R[j]; j+=L[i]>R[j]\n res.extend(L[i:]); res.extend(R[j:]); return res",
+      "javascript": "function mergeSort(a){ if(a.length<=1) return a; let mid=Math.floor(a.length/2); let L=mergeSort(a.slice(0,mid)); let R=mergeSort(a.slice(mid)); let res=[]; let i=0,j=0; while(i<L.length && j<R.length){ res.push(L[i]<=R[j]?L[i++]:R[j++]); } return res.concat(L.slice(i)).concat(R.slice(j)); }"
+    }
+  },
+  "heapsort": {
+    "id": "heapsort",
+    "name": "Heap Sort",
+    "description": [
+      "Heap Sort uses a binary heap to repeatedly extract the maximum element and place it at the end of the array."
+    ],
+    "time_complexity": {
+      "best": "O(n log n)",
+      "average": "O(n log n)",
+      "worst": "O(n log n)"
+    },
+    "space_complexity": "O(1)",
+    "in_place": true,
+    "stable": false,
+    "code": {
+      "c": "void heapify(int arr[], int n, int i){ int largest=i,l=2*i+1,r=2*i+2; if(l<n && arr[l]>arr[largest]) largest=l; if(r<n && arr[r]>arr[largest]) largest=r; if(largest!=i){ int t=arr[i]; arr[i]=arr[largest]; arr[largest]=t; heapify(arr,n,largest); } }\n\nvoid heapSort(int arr[], int n){ for(int i=n/2-1;i>=0;i--) heapify(arr,n,i); for(int i=n-1;i>0;i--){ int t=arr[0]; arr[0]=arr[i]; arr[i]=t; heapify(arr,i,0); } }",
+      "cpp": "void heapSort(vector<int>& a){ auto heapify=[&](auto&& self,int n,int i)->void{ int l=2*i+1,r=2*i+2,m=i; if(l<n && a[l]>a[m]) m=l; if(r<n && a[r]>a[m]) m=r; if(m!=i){ swap(a[i],a[m]); self(self,n,m); } }; int n=a.size(); for(int i=n/2-1;i>=0;i--) heapify(heapify,n,i); for(int i=n-1;i>0;i--){ swap(a[0],a[i]); heapify(heapify,i,0); } }",
+      "java": "void heapify(int[] arr,int n,int i){ int l=2*i+1,r=2*i+2,largest=i; if(l<n && arr[l]>arr[largest]) largest=l; if(r<n && arr[r]>arr[largest]) largest=r; if(largest!=i){ int t=arr[i]; arr[i]=arr[largest]; arr[largest]=t; heapify(arr,n,largest); } }\n\nvoid heapSort(int[] arr){ int n=arr.length; for(int i=n/2-1;i>=0;i--) heapify(arr,n,i); for(int i=n-1;i>0;i--){ int t=arr[0]; arr[0]=arr[i]; arr[i]=t; heapify(arr,i,0); } }",
+      "python": "def heap_sort(a): import heapq; h=[]; [heapq.heappush(h,x) for x in a]; return [heapq.heappop(h) for _ in range(len(h))]",
+      "javascript": "function heapSort(a){ const heapify=(n,i)=>{ let l=2*i+1,r=2*i+2,largest=i; if(l<n&&a[l]>a[largest]) largest=l; if(r<n&&a[r]>a[largest]) largest=r; if(largest!==i){ [a[i],a[largest]]=[a[largest],a[i]]; heapify(n,largest); } }; let n=a.length; for(let i=Math.floor(n/2)-1;i>=0;i--) heapify(n,i); for(let i=n-1;i>0;i--){ [a[0],a[i]]=[a[i],a[0]]; heapify(i,0); } return a; }"
+    }
+  },
+  "quicksort": {
+    "id": "quicksort",
+    "name": "Quick Sort",
+    "description": [
+      "Quick Sort is a divide-and-conquer algorithm that partitions the array into smaller subarrays around a pivot, recursively sorting each part."
+    ],
+    "time_complexity": {
+      "best": "O(n log n)",
+      "average": "O(n log n)",
+      "worst": "O(n^2)"
+    },
+    "space_complexity": "O(log n)",
+    "in_place": true,
+    "stable": false,
+    "code": {
+      "c": "int partition(int arr[], int low, int high){ int pivot=arr[high]; int i=low-1; for(int j=low;j<high;j++){ if(arr[j]<pivot){ i++; int t=arr[i]; arr[i]=arr[j]; arr[j]=t; } } int t=arr[i+1]; arr[i+1]=arr[high]; arr[high]=t; return i+1; }\n\nvoid quickSort(int arr[], int low, int high){ if(low<high){ int pi=partition(arr,low,high); quickSort(arr,low,pi-1); quickSort(arr,pi+1,high); } }",
+      "cpp": "int partition(vector<int>& a,int l,int r){ int p=a[r],i=l-1; for(int j=l;j<r;j++) if(a[j]<p) swap(a[++i],a[j]); swap(a[i+1],a[r]); return i+1; }\n\nvoid quickSort(vector<int>& a,int l,int r){ if(l<r){ int p=partition(a,l,r); quickSort(a,l,p-1); quickSort(a,p+1,r); } }",
+      "java": "int partition(int[] arr,int l,int r){ int p=arr[r],i=l-1; for(int j=l;j<r;j++) if(arr[j]<p){ int t=arr[++i]; arr[i]=arr[j]; arr[j]=t; } int t=arr[i+1]; arr[i+1]=arr[r]; arr[r]=t; return i+1; }\n\nvoid quickSort(int[] arr,int l,int r){ if(l<r){ int p=partition(arr,l,r); quickSort(arr,l,p-1); quickSort(arr,p+1,r); } }",
+      "python": "def quick_sort(a): if len(a)<=1: return a\n p=a[len(a)//2]\n L=[x for x in a if x<p]\n M=[x for x in a if x==p]\n R=[x for x in a if x>p]\n return quick_sort(L)+M+quick_sort(R)",
+      "javascript": "function quickSort(a){ if(a.length<=1) return a; let p=a[a.length-1], L=[],R=[],E=[]; for(let x of a){ if(x<p) L.push(x); else if(x>p) R.push(x); else E.push(x); } return quickSort(L).concat(E,quickSort(R)); }"
+    }
+  }
+}
